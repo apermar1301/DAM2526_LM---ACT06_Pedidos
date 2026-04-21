@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://tienda.com/pedidos"
+           xmlns:ped="http://tienda.com/pedidos"
+           xmlns:cli="http://tienda.com/clientes"
+           xmlns:prod="http://tienda.com/productos"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified">
+
+    <xs:import namespace="http://tienda.com/clientes" schemaLocation="clientes.xsd"/>
+    <xs:import namespace="http://tienda.com/productos" schemaLocation="productos.xsd"/>
+
+    <xs:simpleType name="EstadoPedidoType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="pendiente"/>
+            <xs:enumeration value="pagado"/>
+            <xs:enumeration value="enviado"/>
+            <xs:enumeration value="entregado"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="MonedaType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="EUR"/>
+            <xs:enumeration value="USD"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="DecimalPositivoType">
+        <xs:restriction base="xs:decimal">
+            <xs:minExclusive value="0"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:complexType name="TotalType">
+        <xs:simpleContent>
+            <xs:extension base="ped:DecimalPositivoType">
+                <xs:attribute name="moneda" type="ped:MonedaType" use="required"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <xs:complexType name="PedidoType">
+        <xs:sequence>
+            <xs:element ref="cli:cliente"/>
+            <xs:element ref="prod:productos"/>
+            <xs:element name="observaciones" type="xs:string" minOccurs="0"/>
+            <xs:element name="total" type="ped:TotalType"/>
+        </xs:sequence>
+        <xs:attribute name="codigo" type="xs:string" use="required"/>
+        <xs:attribute name="estado" type="ped:EstadoPedidoType" use="required"/>
+    </xs:complexType>
+
+    <xs:element name="pedido" type="ped:PedidoType"/>
+
+</xs:schema>

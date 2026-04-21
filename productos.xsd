@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://tienda.com/productos"
+           xmlns:prod="http://tienda.com/productos"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified">
+
+    <xs:simpleType name="TipoProductoType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="hardware"/>
+            <xs:enumeration value="software"/>
+            <xs:enumeration value="periferico"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="MonedaType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="EUR"/>
+            <xs:enumeration value="USD"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:complexType name="PrecioType">
+        <xs:simpleContent>
+            <xs:extension base="xs:decimal">
+                <xs:attribute name="moneda" type="prod:MonedaType" use="required"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <xs:complexType name="ProductoType">
+        <xs:sequence>
+            <xs:element name="nombre" type="xs:string"/>
+            <xs:element name="cantidad">
+                <xs:simpleType>
+                    <xs:restriction base="xs:positiveInteger"/>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="precio" type="prod:PrecioType"/>
+        </xs:sequence>
+        <xs:attribute name="tipo" type="prod:TipoProductoType" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="ProductosType">
+        <xs:sequence>
+            <xs:element name="producto" type="prod:ProductoType" minOccurs="1" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:element name="productos" type="prod:ProductosType"/>
+
+</xs:schema>
